@@ -1,25 +1,20 @@
-# PainterI2V
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="PainterI2V · 从首帧设定视频画幅与运动幅度"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 把起始图像、正负条件和 VAE 整理为图生视频所需的条件与潜变量。采样前即可设置画幅、帧数、批次和运动幅度。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["接入首帧与正负条件"] --> B["设置画幅和帧数"] --> C["调整运动幅度"] --> D["输出采样条件与潜变量"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![接入首帧与正负条件 → 设置画幅和帧数 → 调整运动幅度 → 输出采样条件与潜变量](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.3**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-painteri2v-offline@1.0.3 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-painteri2v-offline@1.0.3 --mode local --no-deps --exi
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -43,17 +38,7 @@ comfy node install comfyui-painteri2v-offline@1.0.3 --mode local --no-deps --exi
 
 工作流标识 `PainterI2V`　·　菜单 `conditioning/video_models`
 
-```mermaid
-flowchart LR
-    N["PainterI2V"]
-    A["positive · CONDITIONING<br/>negative · CONDITIONING<br/>vae · VAE<br/>width · INT<br/>另有 4 项"] -->|必填| N
-    B["clip_vision_output · CLIP_VISION_OUTPUT<br/>start_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PainterI2V · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -70,6 +55,10 @@ flowchart LR
 | 输出 1 | `positive` | `CONDITIONING` | 条件数据 |
 | 输出 2 | `negative` | `CONDITIONING` | 条件数据 |
 | 输出 3 | `latent` | `LATENT` | 潜空间样本 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
