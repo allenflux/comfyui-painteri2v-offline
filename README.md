@@ -41,6 +41,8 @@
 
 ## 安装
 
+独立包 1.0.3 保留在 Registry，供未安装 PainterNodes 的环境使用。默认镜像由 PainterNodes 1.4.11 注册 `PainterI2V`，旧工作流的 `class_type` 和接线无需修改。请勿同时安装两个包。
+
 先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash

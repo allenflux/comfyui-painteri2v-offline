@@ -44,6 +44,8 @@ Start with [PainterI2V](#node-1).
 
 ## Installation
 
+The standalone 1.0.3 package remains in the Registry for installations without PainterNodes. The default image uses PainterNodes 1.4.11 to register `PainterI2V`. Existing workflows keep their `class_type` and connections. Do not install both packages together.
+
 Install [ComfyUI](https://github.com/Comfy-Org/ComfyUI) and `comfy-cli`, then configure the CLI to use the registry that hosts this version.
 
 ```bash
